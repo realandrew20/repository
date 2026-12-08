@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Pretendard SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,2.4,1.2,2,60,60,46,1
+Style: Narr,Pretendard SemiBold,36,&H00F0F4F8,&H00FFFFFF,&H00000000,&H80000000,0,1,0,0,100,100,1,0,1,2.6,1.4,2,60,60,46,1
+Style: Phone,Pretendard Bold,26,&H00303030,&H00303030,&H00303030,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Bubble,Pretendard SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00403A36,&H00403A36,0,0,0,0,100,100,0,0,3,14,0,7,0,0,0,1
+Style: BubbleMe,Pretendard SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00C88A2A,&H00C88A2A,0,0,0,0,100,100,0,0,3,14,0,9,0,0,0,1
+Style: Title,Pretendard Bold,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,12,0,1,0,0,5,0,0,30,1
+Style: TitleEn,Pretendard Regular,30,&H00B0B0B0,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,14,0,1,0,0,2,0,0,250,1
+Style: Credit,Pretendard Regular,34,&H00E0E0E0,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:18.92,0:00:21.62,Sub,,0,0,0,,당신이 죽였어?
+Dialogue: 0,0:00:22.02,0:00:25.52,Sub,,0,0,0,,…기억이 안 나.
+Dialogue: 0,0:01:02.30,0:01:08.30,Narr,,0,0,0,,도망치는 동안에도, 우린 서로를 보고 있었다.
+Dialogue: 0,0:01:41.68,0:01:44.88,Sub,,0,0,0,,이 사람 사진이 왜 당신 가방에 있어?
+Dialogue: 0,0:01:45.28,0:01:48.78,Sub,,0,0,0,,그럼 그 문자는 누가 보낸 건데?
+Dialogue: 0,0:02:01.32,0:02:04.72,Sub,,0,0,0,,…우릴 쫓는 그 사람이야.
+Dialogue: 0,0:02:08.23,0:02:12.43,Sub,,0,0,0,,봉투만 넘기면, 둘 다 살려주지.
+Dialogue: 0,0:02:22.67,0:02:27.47,Narr,,0,0,0,,누구를 믿어야 하지?
+Dialogue: 0,0:01:22.33,0:01:25.25,Phone,,0,0,0,,{\move(642,408,660,356)\frz-9\blur0.7\fad(250,0)}끝났어?
+Dialogue: 0,0:02:46.82,0:02:50.82,Bubble,,0,0,0,,{\an7\pos(860,120)\fad(200,300)}끝났어?
+Dialogue: 0,0:02:48.42,0:02:50.82,BubbleMe,,0,0,0,,{\an9\pos(1180,190)\fad(200,300)}응.
+Dialogue: 0,0:00:49.88,0:00:53.28,Title,,0,0,0,,{\fad(700,700)}어젯밤
+Dialogue: 0,0:00:50.18,0:00:53.28,TitleEn,,0,0,0,,{\fad(700,700)}LAST NIGHT
+Dialogue: 0,0:02:52.83,0:03:00.63,Credit,,0,0,0,,{\an5\pos(640,270)\fad(800,800)}어젯밤  LAST NIGHT
+Dialogue: 0,0:02:52.83,0:03:00.63,Credit,,0,0,0,,{\an5\pos(640,390)\fad(800,800)}영상 생성  Google Veo
+Dialogue: 0,0:02:52.83,0:03:00.63,Credit,,0,0,0,,{\an5\pos(640,450)\fad(800,800)}각본 · 편집  Claude
