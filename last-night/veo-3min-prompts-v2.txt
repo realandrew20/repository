@@ -1,0 +1,97 @@
+LAST NIGHT (어젯밤) - Veo prompts, 3-minute version
+21 shots, 8 seconds each, 16:9
+
+INSTRUCTIONS FOR GENERATION
+- Generate each SHOT below as a separate 8-second, 16:9 video with Veo.
+- Use each shot's prompt exactly as written. Do not merge shots.
+- Keep the characters identical in every shot (use the reference images in STEP 0 if possible).
+- No on-screen text, no subtitles, no spoken dialogue in any shot.
+- Save files as 01.mp4, 02.mp4 ... 21.mp4.
+
+==================================================
+STEP 0 - CHARACTER REFERENCE IMAGES (images, not video)
+==================================================
+
+[REF-DANIEL]
+Full body portrait of a 27-year-old man with short messy dark brown hair, light stubble, a small scar through his left eyebrow, wearing a navy hooded jacket over a gray t-shirt and black jeans, neutral gray background, cinematic lighting, photorealistic
+
+[REF-MIA]
+Full body portrait of a 25-year-old woman with shoulder-length straight black hair, wearing an olive green bomber jacket, white t-shirt, dark jeans and a thin silver pendant necklace, neutral gray background, cinematic lighting, photorealistic
+
+[REF-KESSLER]
+Full body portrait of a 55-year-old man with a gray buzz cut and a hard lined face, wearing a charcoal suit under a navy FBI windbreaker, neutral gray background, cinematic lighting, photorealistic
+
+==================================================
+ACT 1 - WAKING UP
+==================================================
+
+[SHOT 01]
+Exterior of a cheap roadside motel at night, flickering red neon VACANCY sign, heavy rain pouring on an empty parking lot, slow push in toward one lit window. Audio: heavy rain, buzzing neon, distant police sirens. Cinematic 35mm film look, moody teal and amber grade, wet reflections, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 02]
+A 25-year-old woman with shoulder-length straight black hair, olive green bomber jacket, white t-shirt and thin silver pendant necklace wakes up suddenly on a motel room floor, confused, then freezes as she notices a stranger, a middle-aged man in a tan cardigan, lying completely still on the bed under a white sheet. Dim lamp light, slow rack focus from her face to the bed. Audio: sharp breath, rain on window, low tense drone. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 03]
+A 27-year-old man with short messy dark brown hair, light stubble, small scar through his left eyebrow, navy hooded jacket over a gray t-shirt, stands in a motel bathroom doorway with wet trembling hands, staring in shock at a young woman with shoulder-length black hair in an olive green bomber jacket. They slowly back away from each other. Harsh fluorescent backlight. Audio: dripping faucet, rain, tense silence. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 04]
+Red and blue police lights flash through thin motel curtains, then the view through the rainy window shows black SUVs pulling into the parking lot and agents in navy FBI windbreakers stepping out with flashlights. Audio: sirens getting closer, car doors slamming, rain. Cinematic 35mm film look, moody teal and amber grade, night, wet reflections, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 05]
+Low angle shot of a 55-year-old man with a gray buzz cut and a hard lined face, charcoal suit under a navy FBI windbreaker, stepping out of a black SUV into heavy rain and looking up at the motel with cold eyes. Audio: heavy rain, distant radio chatter. Cinematic 35mm film look, moody teal and amber grade, night, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 06]
+A young man in a navy hooded jacket grabs the wrist of a young woman with shoulder-length black hair in an olive green bomber jacket, and they climb out of a small motel bathroom window into a dark wet alley, then start running. Handheld camera. Audio: rain, heavy breathing, footsteps splashing, pounding on a door behind them. Cinematic 35mm film look, moody teal and amber grade, night, film grain, 16:9. No text, no subtitles, no dialogue.
+
+==================================================
+ACT 2 - THE CHASE AND THE DOUBT
+==================================================
+
+[SHOT 07]
+Tracking shot of a young man in a navy hooded jacket and a young woman with shoulder-length black hair in an olive green bomber jacket sprinting through a narrow rainy alley at night, flashlight beams sweeping behind them; the man boosts her over a chain-link fence and climbs after her. Audio: rain, splashing footsteps, distant shouting. Cinematic 35mm film look, moody teal and amber grade, motion blur, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 08]
+Inside a nearly empty late-night subway car with flickering lights, a young man with a light stubble and a small scar on his left eyebrow in a navy hooded jacket and a young woman with shoulder-length black hair in an olive green bomber jacket sit at opposite ends, hoods up, glancing at each other with suspicion. Audio: train rumbling, rails screeching. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 09]
+Over-the-shoulder close-up: a young woman in an olive green bomber jacket secretly peeks into a partially open black backpack on a subway seat and pulls out a motel key card and a printed photo of a middle-aged man with round glasses; her expression turns to suspicion. Cold fluorescent light. Audio: train rumble, low suspenseful tone. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 10]
+A young man with a small scar through his left eyebrow in a navy hooded jacket notices a cheap flip phone glowing inside a young woman's olive green bomber jacket pocket, his eyes narrowing; extreme close-up of the phone screen glowing bright and blank in the dark. Audio: phone vibrating, train rumble. Cinematic 35mm film look, moody teal and amber grade, shallow depth of field, film grain, 16:9. No text on screen, no subtitles, no dialogue.
+
+[SHOT 11]
+Subway doors open to reveal FBI agents in navy windbreakers on the platform; a young man in a navy hooded jacket and a young woman in an olive green bomber jacket turn and sprint through tiled subway corridors as agents chase them. Low angle, fast handheld, motion blur. Audio: shouting, echoing footsteps, train horn. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 12]
+An abandoned roadside diner at night in heavy rain; a young man in a navy hooded jacket and a young woman in an olive green bomber jacket step inside through a broken glass door, dusty booths, flickering neon light from outside. Slow dolly in. Audio: rain, glass crunching underfoot, buzzing neon. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 13]
+Tense confrontation inside a dark abandoned diner: a young woman with shoulder-length black hair in an olive green bomber jacket holds up a printed photo of a middle-aged man toward a young man with a small scar on his left eyebrow in a navy hooded jacket, who holds up a glowing cheap flip phone toward her. They stand apart, staring at each other. Rain light through the windows, slow circling camera. Audio: rain, heavy breathing, low drone. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 14]
+Flashback: in a motel room, a nervous 45-year-old man with thinning hair, round glasses and a tan cardigan hands a thick manila envelope to someone off-screen, then a shadowy man in a gray suit walks down a dim motel hallway, face not visible. Desaturated, overexposed edges, heavy film grain, slight blur, 16:9. Audio: muffled heartbeat, distorted echo. No text, no subtitles, no dialogue.
+
+[SHOT 15]
+Inside a dark diner, a young man in a navy hooded jacket pulls a folded manila envelope from his inner jacket pocket, confused; a young woman in an olive green bomber jacket steps closer; close-up of photographs spread on the table showing a gray-haired man in a navy windbreaker secretly receiving a thick envelope from a man in a parking garage. Audio: rain, paper rustling, a rising tense note. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+==================================================
+ACT 3 - THE TRUTH AND THE TWIST
+==================================================
+
+[SHOT 16]
+Car headlights sweep across the windows of an abandoned diner at night; a 55-year-old man with a gray buzz cut and a hard lined face, charcoal suit under a navy FBI windbreaker, enters alone holding a flashlight, rain dripping from his coat, backlit by headlights, searching the room. Low angle. Audio: car engine stopping, door creak, rain. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 17]
+A young man in a navy hooded jacket suddenly knocks over a stack of chairs to distract a gray-haired man in a navy windbreaker inside a dark diner; the older man stumbles and his flashlight rolls across the wet tiled floor, its beam spinning. Dynamic handheld camera. Audio: chairs crashing, flashlight rolling on tile, rain. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 18]
+A young woman with shoulder-length black hair and a thin silver pendant necklace, olive green bomber jacket, picks up a manila envelope from the diner floor; close-up of her eyes, hesitating, glancing between two men standing on opposite sides of the room, deciding who to trust. Audio: heartbeat, rain, silence building. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 19]
+Agents with flashlights enter an abandoned diner through the doors, red and blue lights flooding the room through the windows; they calmly place a gray-haired man in a navy windbreaker in handcuffs. Audio: sirens, radio chatter, footsteps on glass. Cinematic 35mm film look, moody teal and amber grade, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 20]
+Dawn after the rain outside a roadside diner: a gray-haired man in a navy FBI windbreaker is pushed into a police car in handcuffs, while a young man with light stubble in a navy hooded jacket, wrapped in a gray blanket, looks around searching for someone who is gone. Soft blue morning light. Audio: dripping water, distant birds, quiet radio chatter. Cinematic 35mm film look, film grain, 16:9. No text, no subtitles, no dialogue.
+
+[SHOT 21]
+A young woman with shoulder-length black hair in an olive green bomber jacket walks alone across a bridge at sunrise; her cheap flip phone buzzes, she looks at it, presses a few keys, then a close-up shows a faint, unreadable smile before she turns and walks away into the morning light. Audio: wind, phone buzz, soft ominous synth. Cinematic 35mm film look, warm amber sunrise, film grain, 16:9. No text on screen, no subtitles, no dialogue.
