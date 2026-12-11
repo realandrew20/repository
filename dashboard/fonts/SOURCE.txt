@@ -1,0 +1,4 @@
+Font: NanumSquare Regular / Bold / ExtraBold
+Original: https://hangeul.naver.com/font
+WOFF2 distribution: https://github.com/moonspam/NanumSquare/tree/2.0
+License: SIL Open Font License 1.1 (OFL.txt)

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/*FONTS*/
+:root{color-scheme:dark;
+ --bg:#0a0d13;--panel:#11161f;--panel2:#161c27;--line:#232b38;--line2:#2e3846;
+ --text:#eef2f8;--muted:#98a3b5;--faint:#667085;
+ --blue:#338ced;--blue2:#84b9f3;--blue-d:#1b64be;--red:#f06a6f;--red-d:#c43c47;--plan:#9c9c9c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 NanumSquare,sans-serif;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:800}
+.red{color:var(--red)!important}.good{color:var(--blue2)}.muted{color:var(--faint)}
+small{font-size:.82em;color:var(--muted)}
+/* 상단 커맨드 바 */
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,13,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1560px;margin:auto;padding:14px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.25;margin-right:8px}
+.brand span{font-size:12px;letter-spacing:.22em;color:var(--blue2);font-weight:700}
+.brand h1{margin:0;font-size:24px;font-weight:800;white-space:nowrap}
+.timeline{display:flex;gap:4px;flex:1;min-width:300px;overflow-x:auto;padding:4px 0}
+.timeline button{flex:1;min-width:46px;border:0;background:transparent;color:var(--muted);font:700 13px NanumSquare;padding:6px 2px 4px;border-radius:8px;cursor:pointer;position:relative}
+.timeline button i{display:block;height:4px;border-radius:2px;margin:5px 6px 0;background:var(--line2)}
+.timeline button i.u{background:var(--red-d)}.timeline button i.o{background:var(--blue)}
+.timeline button[aria-pressed=true]{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--blue)}
+.timeline button .yr{display:block;font-size:10px;color:var(--faint);font-weight:400;height:13px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:700 16px NanumSquare;padding:8px 14px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.btn-print{border:1px solid var(--blue);background:transparent;color:var(--text);font:800 16px NanumSquare;padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn-print:hover,.seg button:hover,.timeline button:hover{color:var(--text)}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+main{max-width:1560px;margin:auto;padding:22px 28px 40px}
+.subbar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.subbar .lab{font-size:14px;color:var(--muted);letter-spacing:.08em}
+.badge{font-size:13px;color:var(--muted);border:1px solid var(--line2);padding:4px 10px;border-radius:999px}
+.brief{font-size:21px;line-height:1.7;padding:18px 24px;background:linear-gradient(90deg,rgba(51,140,237,.14),rgba(51,140,237,0) 70%);border-left:3px solid var(--blue);border-radius:4px;margin:0 0 22px}
+/* 히어로 */
+.hero{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:0}
+.tile h3{margin:0;font-size:16px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.tile .v{font-size:40px;font-weight:800;line-height:1.15;margin:10px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:18px;margin-left:4px;font-weight:400}
+.tile .c{font-size:15.5px;color:var(--muted)}
+.c.up::before{content:"▲ "}.c.down::before{content:"▼ "}.c.pos::before{color:var(--blue2)}.c.neg::before{color:var(--red)}
+.tile.main{background:radial-gradient(120% 140% at 0 0,#16315a 0,#11161f 60%);border-color:#24406a}
+.tile.main .v{font-size:62px}
+.meter{position:relative;height:10px;background:#0b1626;border-radius:5px;margin:16px 0 8px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--blue)}
+.meter i.short{background:var(--red-d)}
+.meter b{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;left:66.667%}
+.meter-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.strip .tile{padding:14px 22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.strip .v{font-size:28px;margin:0}
+/* 패널 */
+.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-bottom:16px}
+.grid2b{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-bottom:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;min-width:0;margin-bottom:16px}
+.grid2 .panel,.grid2b .panel{margin-bottom:0}
+.panel h2{margin:0 0 4px;font-size:23px;font-weight:800}
+.panel h2 em{font-style:normal;color:var(--faint);font-weight:400;margin-left:8px;font-size:17px}
+.desc{font-size:15px;color:var(--muted);margin:0 0 12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:6px}
+.legend span::before{content:"";display:inline-block;width:20px;height:0;border-top:2px solid var(--blue);vertical-align:middle;margin-right:6px}
+.legend .lp::before{border-top:2px dashed var(--plan)}.legend .la::before{border-top:2px dotted var(--blue2)}
+.legend .sq::before{width:12px;height:12px;border:0;background:var(--blue-d);border-radius:3px}
+.legend .sqr::before{width:12px;height:12px;border:0;background:var(--red-d);border-radius:3px}
+.legend .tk::before{width:2px;height:14px;border:0;background:var(--text)}
+svg{width:100%;height:auto;display:block}
+svg text{font:13px NanumSquare,sans-serif;fill:var(--muted)}
+.grid{stroke:var(--line);stroke-width:1}.grid.zero{stroke:var(--line2);stroke-width:1.5}
+.mcol{fill:transparent}.mcol.on{fill:rgba(51,140,237,.10)}
+.ln-act{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.ln-plan{fill:none;stroke:var(--plan);stroke-width:2;stroke-dasharray:6 5}
+.ln-adj{fill:none;stroke:var(--blue2);stroke-width:2;stroke-dasharray:2 4;opacity:.9}
+.dot{fill:var(--panel);stroke:var(--blue);stroke-width:2.5;cursor:pointer}
+.dot.on{fill:var(--blue);r:7}
+.dot:hover,.dot:focus{fill:var(--blue2);outline:none}
+.ref{stroke:var(--plan);stroke-dasharray:5 5}.ref-t{fill:var(--muted);font-size:12px}
+.pt circle{fill:var(--blue);stroke:var(--panel);stroke-width:2;cursor:pointer}
+.pt.warn circle{fill:var(--red)}
+.pt text{fill:var(--text);font-weight:800;font-size:16px}
+.pt.dim{opacity:.22}
+.arrow .lbl{fill:var(--text);font-weight:800;font-size:17px}
+.bar-n{fill:var(--blue-d)}.bar-o{fill:var(--red-d)}
+.prev{stroke:var(--text);stroke-width:2}
+.arrow .val{fill:var(--text);font-weight:800;font-size:16px}.arrow .sub{font-size:13px}.arrow .sub.red{fill:var(--red)}
+.arrow.dim{opacity:.25}.arrow{cursor:pointer}
+/* 히트맵 */
+.heatwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.heat{table-layout:fixed;min-width:860px}
+.heat th{font-size:13px;color:var(--muted);font-weight:700;padding:6px 2px;text-align:center}
+.heat th[scope=row]{text-align:left;color:var(--text);font-size:16px;width:64px}
+.heat td{background:var(--c);text-align:center;font-size:14px;padding:12px 2px;border:2px solid var(--panel);border-radius:6px;cursor:pointer;color:#e9eef6;font-variant-numeric:tabular-nums}
+.heat td.strong{font-weight:800;color:#fff}
+.heat th.on{color:var(--blue2)}
+.heat td.on{box-shadow:inset 0 0 0 2px #fff}
+.heat tr.dim td{opacity:.35}
+.heat tr[data-d=ALL] th,.heat tr[data-d=ALL] td{border-top:6px solid var(--panel)}
+.scale{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-top:10px}
+.scale i{display:block;width:220px;height:10px;border-radius:5px;background:linear-gradient(90deg,#c43c47,#2b313c 50%,#2370cd)}
+/* 표 */
+.t3 th,.t3 td,.mt th,.mt td,.issues th,.issues td,.audit th,.audit td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.t3 thead th,.mt thead th,.issues thead th,.audit thead th{font-size:14px;color:var(--muted);font-weight:700;background:var(--panel2)}
+.t3 td,.t3 th{font-size:16.5px;font-variant-numeric:tabular-nums}
+.t3 tbody th{font-size:17px}
+.t3 tr.dim,.issues tr.dim{opacity:.3}#three,#mt{overflow-x:auto}
+.issues{table-layout:fixed;font-size:17px}
+.issues th:nth-child(1){width:11%}.issues th:nth-child(2){width:47%}.issues th:nth-child(3){width:28%}.issues th:nth-child(4){width:14%}
+.issues ul{margin:0;padding-left:18px}.issues li{margin:3px 0}.issues li.fav{color:var(--blue2)}
+.issues .dv{font-size:22px;display:block}
+.pri{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 8px;border-radius:6px;margin-top:6px}
+.pri.p0{background:rgba(240,106,111,.16);color:var(--red)}.pri.p1{background:rgba(51,140,237,.16);color:var(--blue2)}.pri.p2{background:var(--panel2);color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.tag.fact{background:rgba(51,140,237,.18);color:var(--blue2)}.tag.est{border:1px dashed var(--muted);color:var(--muted)}.tag.sug{border:1px solid var(--line2);color:var(--faint);margin-top:6px}
+.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.qs li{counter-increment:q;padding:14px 0 14px 50px;border-bottom:1px solid var(--line);position:relative}
+.qs li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:12px;font-size:22px;font-weight:800;color:var(--blue)}
+.qs li b{display:block;font-size:18px}.qs li span{display:block;font-size:16px;color:var(--muted)}
+.qs li.dim{opacity:.3}
+.track ul{margin:0;padding-left:20px;font-size:16.5px}.track li{margin:6px 0}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:800;color:var(--blue2);padding:12px 0;font-size:17px}
+.audit{font-size:15px;table-layout:fixed}
+.audit.f th:nth-child(1){width:16%}.audit.f th:nth-child(2){width:28%}.audit.f th:nth-child(3){width:18%}.audit.f th:nth-child(4){width:24%}
+.mt{font-size:15.5px;font-variant-numeric:tabular-nums}.mt tr.on td{background:rgba(51,140,237,.12)}
+.source{font-size:13px;color:var(--muted);word-break:break-all}
+.note{font-size:14.5px;color:var(--muted);line-height:1.7}
+footer{max-width:1560px;margin:auto;padding:0 28px 40px;font-size:13.5px;color:var(--faint)}
+/* 툴팁 */
+#tip{position:fixed;z-index:50;pointer-events:none;background:#000;border:1px solid var(--line2);color:var(--text);font-size:14px;padding:8px 12px;border-radius:8px;max-width:380px;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+@media(max-width:1180px){.hero{grid-template-columns:1fr 1fr}.grid2,.grid2b{grid-template-columns:1fr}}
+@media(max-width:680px){.hero,.strip{grid-template-columns:1fr}.bar-in,main{padding-left:14px;padding-right:14px}.tile.main .v{font-size:48px}.issues,.issues tbody,.issues tr,.issues td{display:block;width:100%!important}.issues thead{display:none}}
+/* 인쇄: A4 세로, 종이용 밝은 팔레트로 전환 */
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ :root{--bg:#fff;--panel:#fff;--panel2:#eef5ff;--line:#d6e2f5;--line2:#b9c9e2;--text:#111;--muted:#333;--faint:#555;--blue:#165dca;--blue2:#165dca;--blue-d:#165dca;--red:#c41624;--red-d:#c41624;--plan:#111}
+ body{font-size:11pt;background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .bar{position:static;background:#fff;border-bottom:2px solid #165dca}.timeline,.seg,.btn-print,.subbar .seg{display:none}
+ .bar-in,main,footer{padding-left:0;padding-right:0}
+ .brief{font-size:12.5pt;background:#eef5ff}
+ .hero{grid-template-columns:repeat(2,1fr);gap:8px}.strip{gap:8px}.tile{padding:10px 12px;border-radius:6px}
+ .tile.main{background:#eef5ff}.tile .v{font-size:24pt}.tile.main .v{font-size:30pt}.tile .c{font-size:10pt}.strip .v{font-size:17pt}
+ .meter{background:#dbe6f7}.meter b{background:#111}
+ .grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}.grid2b{display:block}.panel{padding:10px 0;border:0;border-top:2px solid #165dca;border-radius:0;break-inside:avoid;margin-bottom:10px}
+ .panel h2{font-size:15pt}.desc,.legend,.note{font-size:9.5pt}
+ .heat td{background:var(--cp);color:#111;font-size:9pt;padding:6px 1px;border-color:#fff}.heat td.strong{color:#111}.heat{min-width:0}.heatwrap{overflow:visible}
+ .scale i{background:linear-gradient(90deg,#f19a9b,#f1f1f1 50%,#6aabf1)}
+ .dot{fill:#fff}.pt circle{stroke:#fff}.pt text,.arrow .lbl,.arrow .val{fill:#111}
+ .issues,.t3 td,.t3 th{font-size:10.5pt}.issues .dv{font-size:13pt}.issues tr,.t3 tr{break-inside:avoid}thead{display:table-header-group}
+ .sec-issues{break-before:page}.sec-audit{break-before:page;break-inside:auto}
+ .audit,.mt{font-size:8.5pt}.source{font-size:7.5pt}
+ svg{max-height:85mm}.panel.sec-audit,.panel.sec-issues{break-inside:auto}
+ #tip{display:none!important}.dim{opacity:1!important}
+}
+</style></head><body>
+<div class="bar"><div class="bar-in">
+ <div class="brand"><span>DARK OPS · MONTHLY</span><h1 id="title">__TITLE__</h1></div>
+ <nav class="timeline" id="timeline" aria-label="기준월 선택"></nav>
+ <div class="seg" id="cmp" role="group" aria-label="비교 기준">
+  <button data-c="plan" aria-pressed="true">계획비</button><button data-c="month" aria-pressed="false">전월비</button><button data-c="year" aria-pressed="false">전년비</button>
+ </div>
+ <button class="btn-print" id="print">A4 세로 출력</button>
+</div></div>
+<main>
+ <div class="subbar">
+  <span class="lab">범위</span><div class="seg" id="scope" role="group" aria-label="사업부 필터"></div>
+  <span class="badge" id="scopeTxt"></span><span class="badge">▲▼ 파랑 = 유리, 빨강 = 불리(채권·연체는 증가가 불리)</span><span class="badge">단위 억원 · 교육용 합성 데이터</span><span class="badge">그룹 = 사업부 단순합산(내부거래 조정 정보 없음)</span>
+ </div>
+ <p class="brief" id="brief"></p>
+
+ <section class="hero">
+  <div class="tile main"><h3>당월 영업이익</h3><div class="v"><span id="k-op"></span><small>억</small></div>
+   <div class="c" id="k-op-c"></div>
+   <div class="meter" aria-hidden="true"><i id="k-op-bar"></i><b></b></div>
+   <div class="meter-l"><span>0%</span><span>계획 100%</span><span>150%</span></div>
+   <div class="c" style="margin-top:6px">달성률 <b id="k-op-ach" style="color:var(--text)"></b></div></div>
+  <div class="tile"><h3>영업이익률</h3><div class="v" id="k-mg"></div><div class="c" id="k-mg-c"></div></div>
+  <div class="tile"><h3 id="k-ytd-l">누계 영업이익</h3><div class="v"><span id="k-ytd"></span><small>억</small></div><div class="c" id="k-ytd-c"></div></div>
+  <div class="tile"><h3>월말 연체채권 <small id="k-od-s"></small></h3><div class="v"><span id="k-od"></span><small>억</small></div><div class="c" id="k-od-c"></div></div>
+ </section>
+ <section class="strip">
+  <div class="tile"><h3>매출</h3><div class="v"><span id="k-sl"></span><small>억</small></div><div class="c" id="k-sl-c"></div></div>
+  <div class="tile"><h3>월말 매출채권</h3><div class="v"><span id="k-ar"></span><small>억</small></div><div class="c" id="k-ar-c"></div></div>
+  <div class="tile"><h3>신규 수주</h3><div class="v"><span id="k-or"></span><small>억</small></div><div class="c" id="k-or-c"></div></div>
+ </section>
+
+ <div class="grid2">
+  <section class="panel"><h2>영업이익 흐름<em id="trendScope"></em></h2><p class="desc">월별 실적·계획. 점을 누르면 해당 월로 이동합니다.</p>
+   <div class="legend"><span>실적</span><span class="lp">계획</span><span class="la" id="adjLeg">일회성 조정(참고)</span></div>
+   <div id="trend"></div></section>
+  <section class="panel"><h2>수익성 × 회수<em>사업부 위치</em></h2><p class="desc">오른쪽일수록 이익 계획 초과, 위쪽일수록 채권 중 연체 비중이 큼. 빨간 점 = 이익 계획비 −5% 이하 또는 (계획 미달 & 그룹 연체 비중 초과).</p>
+   <div id="matrix"></div></section>
+ </div>
+
+ <section class="panel"><h2>영업이익 달성 지도<em>사업부 × 월 · 계획비</em></h2>
+  <p class="desc">칸 숫자 = 영업이익 달성률. 굵은 글씨 = 계획비 편차 ±5% 이상(주요 검토). ◆ = 업무메모상 일회성 항목 포함 월. 칸을 누르면 해당 월·사업부로 이동합니다.</p>
+  <div class="heatwrap">__HEAT__</div>
+  <div class="scale"><span>계획 미달</span><i></i><span>계획 초과</span><span class="muted">(±25%에서 색 최대)</span></div>
+ </section>
+
+ <div class="grid2b">
+  <section class="panel"><h2>채권 구성<em id="arM"></em></h2>
+   <div class="legend"><span class="sq">정상 채권</span><span class="sqr">연체 채권</span><span class="tk">전월 말 매출채권</span></div>
+   <div id="ar"></div></section>
+  <section class="panel"><h2>최근 3개월<em>추세 우선 점검</em></h2><p class="desc">빨강 = 계획비 −5% 이하, 파랑 = +5% 이상. 연속 흐름은 선택 월부터 거꾸로 센 계획 미달·초과 개월 수.</p>
+   <div id="three"></div></section>
+ </div>
+
+ <section class="panel sec-issues"><h2>주요 이슈 및 조치계획<em id="issM"></em></h2>
+  <p class="desc">선정 기준: 계획비 절대 편차율 5% 이상(당월·누계), 전년 동월 대비 10% 이상, 당월 연체 증가 최대 사업부. 위험(빨강)과 유리 편차(파랑)를 구분합니다. 조치·담당·기한은 모두 <b>제안</b>이며 확정되지 않았습니다.</p>
+  <table class="issues"><thead><tr><th>사업부</th><th>핵심 이슈 · 수치 · 근거</th><th>조치 · 목표</th><th>담당 · 기한</th></tr></thead><tbody id="issues"></tbody></table>
+ </section>
+
+ <div class="grid2b">
+  <section class="panel"><h2>경영진 결정 필요<em>미결정 · 최대 5개</em></h2><p class="desc">인터뷰 답변을 받지 않은 상태라 확정 결정이 없습니다. 답변 시 아래 항목부터 확정합니다.</p><ol class="qs" id="qs"></ol></section>
+  <section class="panel track"><h2>다음 달 추적 기록</h2>
+   <ul>
+    <li><b>확정 결정</b>: 없음 (경영진 인터뷰 미진행)</li>
+    <li><b>근거자료 요청(제안)</b><ul class="note" id="reqs"></ul></li>
+    <li><b>반복 확인</b>: 같은 사업부·지표의 주요 편차가 다음 달에도 이어지면 별도 근거자료를 요구</li>
+    <li><b>산출 불가</b>: 연간 계획 미제공 → 연간 잔여 필요 실적·달성 가능성 미산출 / 전년 동기 누계 없음</li>
+    <li><b>일회성 조정(참고)</b><ul class="note">__ONEOFF__</ul></li>
+   </ul></section>
+ </div>
+
+ <section class="panel sec-audit"><h2>계산 근거 및 검증</h2>
+  <p class="note">모든 수치는 <b>build_dashboard.py</b>가 원본 엑셀을 읽어 Decimal로 계산했고, 브라우저는 미리 계산된 결과만 전환합니다. 표시값은 소수 1자리 반올림(ROUND_HALF_UP), 판정은 반올림 전 값으로 했습니다. 상세 검산 행은 <b>검산자료.csv</b>에 있습니다.</p>
+  <details open><summary>선택 월·범위 핵심 산식 (<span id="audM"></span>)</summary>
+   <table class="audit f"><thead><tr><th>지표</th><th>산식</th><th>입력값</th><th>원본 셀</th><th>계산값</th></tr></thead><tbody id="audit"></tbody></table></details>
+  <details><summary>입력 검증 · 독립 대사 결과</summary>
+   <table class="audit"><thead><tr><th>항목</th><th>내용</th><th>결과</th></tr></thead><tbody>__CHECKS__</tbody></table></details>
+  <details><summary>월별 수치표 (<span id="mtS"></span>)</summary><div id="mt"></div></details>
+  <details><summary>업무메모 원문</summary>
+   <table class="audit"><thead><tr><th style="width:9%">월</th><th style="width:11%">사업부</th><th style="width:12%">구분</th><th>보고 내용</th><th>유의사항</th><th style="width:11%">위치</th></tr></thead><tbody>__MEMOS__</tbody></table></details>
+  <details><summary>해석 기준 · 한계</summary>
+   <ul class="note">
+    <li>달성률 = 실적 ÷ 계획 × 100, 편차율 = (실적 − 비교값) ÷ |비교값| × 100. 계획이 0 이하이면 달성률 대신 차이 금액.</li>
+    <li>영업이익률 = Σ영업이익 ÷ Σ매출(비율 단순평균 안 함), 변화는 %p. 연체 비중 = 연체채권 ÷ 매출채권(연체는 매출채권에 포함).</li>
+    <li>채권은 월말 잔액이라 월을 합산하지 않습니다. 채권·수주에는 계획이 없어 계획비 대신 전월비를 표시합니다.</li>
+    <li>누계는 1월 시작 가정. 2025년 월은 파일이 11월부터라 '기간 누계'로 표시합니다. 전년비는 전년 동월이 파일에 있을 때만(2026-11 ↔ 2025-11) 산출합니다.</li>
+    <li>전월비에는 임의 경보 임계값을 두지 않았습니다. 담당자 추정은 원인으로 확정하지 않습니다. 정확도를 우선 검증했으나 무오류를 보장하지 않습니다.</li>
+   </ul></details>
+ </section>
+</main>
+<footer>원본 __SRC__ · 글꼴 NanumSquare(SIL OFL 1.1) 내장 · 교육용 합성 데이터로 실제 기업 실적과 무관</footer>
+<div id="tip" role="tooltip"></div>
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+(()=>{
+const D=JSON.parse(document.getElementById('payload').textContent);
+const st={m:D.target,s:'ALL',c:'plan'};
+const $=id=>document.getElementById(id);
+const lab=m=>m.slice(2,4)+'.'+m.slice(5);
+// 월 타임라인 (달성 여부 표시는 사전 계산된 그룹 계획비 기호 사용)
+const tl=$('timeline');
+D.months.forEach((m,i)=>{const b=document.createElement('button');b.dataset.m=m;
+ const yr=document.createElement('span');yr.className='yr';yr.textContent=(i===0||m.endsWith('-01'))?m.slice(0,4):'';
+ b.append(yr,document.createTextNode(m.slice(5)+'월'));const bar=document.createElement('i');b.append(bar);
+ b.addEventListener('click',()=>{st.m=m;render();});tl.append(b);});
+const sc=$('scope');
+D.scopes.forEach(s=>{const b=document.createElement('button');b.dataset.s=s;b.textContent=D.short[s];b.addEventListener('click',()=>{st.s=s;render();});sc.append(b);});
+document.querySelectorAll('#cmp button').forEach(b=>b.addEventListener('click',()=>{st.c=b.dataset.c;render();}));
+function setC(id,o){const e=$(id);e.textContent=o?o.txt:'';e.className='c '+(o&&o.cls||'');}
+function render(){
+ const key=st.m+'|'+st.s, v=D.views[key][st.c];
+ tl.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===st.m);
+  const g=D.views[b.dataset.m+'|'+st.s].plan.op.bar;b.querySelector('i').className=g<100?'u':'o';
+  b.title=lab(b.dataset.m)+' '+D.short[st.s]+' 영업이익 달성률 '+D.views[b.dataset.m+'|'+st.s].plan.op.ach;});
+ sc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.s));
+ document.querySelectorAll('#cmp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.c));
+ $('scopeTxt').textContent=lab(st.m)+' · '+(st.s==='ALL'?'그룹 전체(사업부 A~E)':st.s)+' · '+{plan:'계획비',month:'전월비',year:'전년비'}[st.c];
+ $('title').textContent=st.m.slice(0,4)+'/'+st.m.slice(5)+' 경영실적 관련';document.title=$('title').textContent;
+ $('brief').innerHTML=D.briefs[key];
+ $('k-op').textContent=v.op.v;setC('k-op-c',v.op.c);$('k-op-ach').textContent=v.op.ach;
+ const bar=$('k-op-bar');bar.style.width=(v.op.bar/150*100)+'%';bar.className=v.op.bar<100?'short':'';
+ $('k-mg').textContent=v.margin.v;setC('k-mg-c',v.margin.c);
+ $('k-ytd-l').textContent=v.ytd.label+' 영업이익';$('k-ytd').textContent=v.ytd.v;setC('k-ytd-c',v.ytd.c);
+ $('k-od').textContent=v.overdue.v;$('k-od-s').textContent='비중 '+v.overdue.share;setC('k-od-c',v.overdue.c);
+ $('k-sl').textContent=v.sales.v;setC('k-sl-c',v.sales.c);$('k-ar').textContent=v.ar.v;setC('k-ar-c',v.ar.c);
+ $('k-or').textContent=v.orders.v;setC('k-or-c',v.orders.c);
+ const t=D.trend[st.s];$('trend').innerHTML=t.svg;$('adjLeg').style.display=t.adj?'':'none';$('trendScope').textContent=D.short[st.s];
+ $('trend').querySelectorAll('[data-m]').forEach(e=>e.classList.toggle('on',e.dataset.m===st.m));
+ $('trend').querySelectorAll('.dot').forEach(e=>{e.addEventListener('click',()=>{st.m=e.dataset.m;render();});e.addEventListener('keydown',k=>{if(k.key==='Enter'){st.m=e.dataset.m;render();}});});
+ $('matrix').innerHTML=D.matrix[st.m];$('ar').innerHTML=D.ar[st.m];$('arM').textContent=lab(st.m)+' 월말 잔액';
+ ['matrix','ar'].forEach(id=>$(id).querySelectorAll('[data-d]').forEach(g=>{g.classList.toggle('dim',st.s!=='ALL'&&g.dataset.d!==st.s);
+   g.addEventListener('click',()=>{st.s=g.dataset.d;render();});}));
+ document.querySelectorAll('.heat [data-m]').forEach(e=>e.classList.toggle('on',e.dataset.m===st.m&&(e.tagName==='TH'||e.dataset.d===st.s)));
+ document.querySelectorAll('.heat tbody tr').forEach(r=>r.classList.toggle('dim',st.s!=='ALL'&&r.dataset.d!==st.s));
+ $('three').innerHTML=D.three[st.m];
+ $('issues').innerHTML=D.issues[st.m]||'<tr><td colspan="4">주요 편차 없음</td></tr>';$('issM').textContent=lab(st.m)+(st.s==='ALL'?'':' · '+D.short[st.s]+' 강조');
+ $('reqs').innerHTML=D.reqs[st.m]||'<li>없음</li>';$('qs').innerHTML=D.questions[st.m]||'<li><b>결정 필요 항목 없음</b></li>';
+ ['three','issues','qs'].forEach(id=>$(id).querySelectorAll('[data-d]').forEach(r=>r.classList.toggle('dim',st.s!=='ALL'&&r.dataset.d!==st.s&&r.dataset.d!=='ALL')));
+ $('audit').innerHTML=D.audit[key];$('audM').textContent=lab(st.m)+' · '+D.short[st.s];
+ $('mt').innerHTML=D.mtables[st.s];$('mtS').textContent=D.short[st.s];
+ $('mt').querySelectorAll('tr[data-m]').forEach(r=>r.classList.toggle('on',r.dataset.m===st.m));
+}
+document.querySelectorAll('.heat td').forEach(td=>{const go=()=>{st.m=td.dataset.m;st.s=td.dataset.d;render();};
+ td.addEventListener('click',go);td.addEventListener('keydown',k=>{if(k.key==='Enter')go();});});
+// 툴팁(마우스·키보드)
+const tip=$('tip');
+function show(e,el){tip.textContent=el.dataset.tip;tip.style.display='block';const r=el.getBoundingClientRect();
+ const x=(e&&e.clientX)||r.left+r.width/2,y=(e&&e.clientY)||r.top;tip.style.left=Math.min(x+14,innerWidth-400)+'px';tip.style.top=(y+18)+'px';}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');if(el)show(e,el);else tip.style.display='none';});
+document.addEventListener('mousemove',e=>{const el=e.target.closest('[data-tip]');if(el)show(e,el);});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)show(null,el);});
+document.addEventListener('focusout',()=>tip.style.display='none');
+// 인쇄: details 모두 펼치고 복원
+const open=new Map();
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{open.set(d,d.open);d.open=true;}));
+addEventListener('afterprint',()=>{open.forEach((v,d)=>d.open=v);open.clear();});
+$('print').addEventListener('click',()=>window.print());
+render();
+})();
+</script>
+</body></html>
