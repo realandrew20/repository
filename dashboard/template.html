@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
+<meta name="claude:search" content="다크모드 월간 경영실적 대시보드. 사업부 A~E의 영업이익·매출·채권·연체를 월과 사업부별로 바꿔 보고 계획비·전월비·전년비로 비교한다. 히트맵, 산점도, 추이선, 이슈표와 산식 검산표가 있는 임원용 실적 리뷰 화면. 교육용 합성 데이터.">
 <style>
 /*FONTS*/
 :root{color-scheme:dark;
@@ -312,7 +313,7 @@ document.addEventListener('focusout',()=>tip.style.display='none');
 const open=new Map();
 addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{open.set(d,d.open);d.open=true;}));
 addEventListener('afterprint',()=>{open.forEach((v,d)=>d.open=v);open.clear();});
-$('print').addEventListener('click',()=>window.print());
+$('print').addEventListener('click',()=>{try{window.print();}catch(e){}});
 render();
 })();
 </script>
